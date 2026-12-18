@@ -15,6 +15,7 @@
 - [Regions](#regions)
 - [Timezones](#timezones)
 - [Blocklist](#blocklist)
+- [Locales](#locales)
 
 ### Channels
 
@@ -421,6 +422,55 @@ https://iptv-org.github.io/api/blocklist.json
 | channel | string | Channel ID                                      |
 | reason  | string | Reason for blocking (`dmca` or `nsfw`)          |
 | ref     | string | Link to removal request or DMCA takedown notice |
+
+Source of data: https://github.com/iptv-org/database
+
+### Locales
+
+```
+https://iptv-org.github.io/api/locales.json
+```
+
+```jsonc
+[
+  //...
+  {
+    "code": "zh-Hant-HK",
+    "name": "Chinese (Traditional - Hong Kong)",
+    "language": "zho",
+    "country": "HK",
+    "script": "Hant",
+    "namespaces": [
+      "categories",
+      "regions"
+    ]
+  },
+  //...
+]
+```
+
+| Field      | Type           | Description                                                                                |
+| ---------- | -------------- | ------------------------------------------------------------------------------------------ |
+| code       | string         | [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) code of the locale               |
+| name       | string         | Locale name                                                                                |
+| language   | string         | [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) code of the language                  |
+| country    | string or null | [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code of the country |
+| script     | string or null | [ISO 15924](https://en.wikipedia.org/wiki/ISO_15924) code of the writing script            |
+| namespaces | array          | List of available translation namespaces                                                   |
+
+```
+https://iptv-org.github.io/api/locales/<code>/<namespace>.json
+```
+
+```jsonc
+{
+  "auto/name": "Motor",
+  "auto/description": "Programación relacionada con coches, motocicletas y otros vehículos",
+  "animation/name": "Animación",
+  "animation/description": "Programación centrada principalmente en la animación 2D o 3D",
+  //...
+}
+```
 
 Source of data: https://github.com/iptv-org/database
 
