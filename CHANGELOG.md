@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- added **locales.json**
+
 ## 2026-09-18
 
 - **streams**: the `label` field replaced with `labels`
